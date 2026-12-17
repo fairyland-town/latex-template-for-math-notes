@@ -58,3 +58,20 @@
 % ---------- 便捷书写 ----------
 \newcommand{\todo}[1]{\textcolor{themeAccent}{【#1】}}  % 待办/重点提醒
 \newcommand{\note}[1]{\marginpar{\scriptsize\color{themeMain}#1}} % 页边批注
+
+% ---------- 笔迹颜色还原 ----------
+% 使用 \begingroup\color{...}...\endgroup（非 \textcolor 的 \leavevmode），
+% 避免在盒内或段落开头包裹 align* / enumerate 等环境时产生多余空行
+\newcommand{\cred}[1]{\ifmmode{\color{inkRed}#1}\else\begingroup\color{inkRed}#1\endgroup\fi}
+\newcommand{\cblue}[1]{\ifmmode{\color{inkBlue}#1}\else\begingroup\color{inkBlue}#1\endgroup\fi}
+\newcommand{\cgreen}[1]{\ifmmode{\color{inkGreen}#1}\else\begingroup\color{inkGreen}#1\endgroup\fi}
+\newcommand{\cpurple}[1]{\ifmmode{\color{inkPurple}#1}\else\begingroup\color{inkPurple}#1\endgroup\fi}
+\newcommand{\corange}[1]{\ifmmode{\color{inkOrange}#1}\else\begingroup\color{inkOrange}#1\endgroup\fi}
+\newcommand{\camber}[1]{\ifmmode{\color{inkAmber}#1}\else\begingroup\color{inkAmber}#1\endgroup\fi}
+\newcommand{\cgray}[1]{\ifmmode{\color{inkGray}#1}\else\begingroup\color{inkGray}#1\endgroup\fi}
+\newcommand{\chl}[1]{\begingroup\setlength{\fboxsep}{1.5pt}\ifmmode\colorbox{inkHighlight}{$#1$}\else\colorbox{inkHighlight}{#1}\fi\endgroup}
+
+% ---------- 自适应圆圈（避免原生 \textcircled 压盖字母）----------
+\renewcommand{\textcircled}[1]{%
+  \tikz[baseline=(char.base)]{\node[shape=circle, draw, inner sep=1.5pt, line width=0.55pt] (char) {#1};}%
+}

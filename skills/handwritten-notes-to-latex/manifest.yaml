@@ -1,0 +1,6 @@
+name: handwritten-notes-to-latex
+description: End-to-end workflow for converting multi-page handwritten math note PDFs into a clean, modular LaTeX project and compiled PDF, designed to pair with personal-math-notes.
+version: 1.0.0
+entry: SKILL.md
+references:
+  - references/pitfalls-and-fixes.md
