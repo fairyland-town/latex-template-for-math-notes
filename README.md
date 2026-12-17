@@ -16,7 +16,7 @@
 | | 🖊️ 手搓源码（不用 AI） | 🤖 AI 助手（一句话安装） |
 | --- | --- | --- |
 | **适合谁** | 想自己掌控每个字符、不依赖任何 AI 工具的人 | 想让 AI 按模板规则帮你写、改、编译的人 |
-| **拿到什么** | 仓库根目录就是完整 LaTeX 项目源码（`main.tex` + `config/` + `chapters/`） | 仓库里的 `skills/personal-math-notes/` 标准技能包 |
+| **拿到什么** | 仓库根目录就是完整 LaTeX 项目源码（`main.tex` + `config/` + `chapters/`） | 仓库里的 `skills/` 标准技能包（`personal-math-notes` + `handwritten-notes-to-latex`） |
 | **怎么用** | clone → 改 `personal.tex` → `xelatex main.tex` | 对 AI 说"安装这个 skill + 仓库链接"，AI 跑安装脚本后即可喊话调用 |
 | **依赖** | 只需 TeX Live | 需 TeX Live + 一个支持工具调用的 AI 助手 |
 | **详细步骤** | 见下方[快速开始](#quickstart)与[真人怎么写](#human) | 见下方[AI 怎么用](#ai) |
@@ -180,6 +180,22 @@ xelatex main.tex
 
 > **AI 写作的边界**：语言开关只切换模板结构文字，**不会翻译正文**。让 AI 写英文笔记时，要明确要求它把正文也写成英文。
 
+### 配套 Skill：`handwritten-notes-to-latex`（长篇手写笔记 PDF → LaTeX 工程）
+
+除了基础排版技能 `personal-math-notes` 外，仓库 `skills/handwritten-notes-to-latex/` 还提供了一套针对 **20–60+ 页手写数学笔记 PDF 与课后作业 PDF** 的端到端工程化工作流：
+
+- **适用场景**：把平板手写课堂笔记（按日期或 `Recall` 标记分课次）+ 现成作业 PDF / 官方解答 PDF 完整还原为模块化 LaTeX 工程与成品 PDF。
+- **核心能力**：
+  1. **防遗漏并行转写**：按页分批转写，静默修正英文拼写/笔误，完整保留红/蓝/绿/紫等笔迹颜色与原笔记推导顺序（不强行改写成教科书风格）；
+  2. **高精度 TikZ 重绘**：通过 Python 脚本生成 150–250 步布朗运动/SDE 随机轨迹与密集散点图，告别粗糙折线与标签裁剪；
+  3. **结构化与清爽目录**：自动处理 `Q:`/`A:` 对齐、对称方法框、期中预留章、`Homework` 纯黑紧凑列表、`附录 A` 官方解答汇编，顶层只保留原 PDF、编译成品 PDF 与 `latex/` 目录；
+  4. **逐页核对与视觉抽检**：编译后渲染页面抽检公式溢出、页眉重叠与跨页断行。
+- **一句话用法**（安装 skill 后对 AI 说）：
+  ```text
+  请使用 handwritten-notes-to-latex 把 <笔记.pdf> 整理成 LaTeX 工程并编译输出 PDF，模板用 personal-math-notes。
+  ```
+- 详见 [skills/handwritten-notes-to-latex/SKILL.md](skills/handwritten-notes-to-latex/SKILL.md) 与 [避坑清单](skills/handwritten-notes-to-latex/references/pitfalls-and-fixes.md)。
+
 ### 可选：WorkBuddy 用户
 
 若你恰好使用 WorkBuddy，作者提供了一个配套 Skill（`personal-math-notes`），把它放到 `~/.workbuddy/skills/personal-math-notes/` 后，可直接说"用我的数学笔记模板写一篇 XX 笔记"，Skill 会自动按上述约定执行。这不是使用模板的前提——任何 AI 工具用上面的方法都能达到同样效果。
@@ -292,11 +308,15 @@ latex-template-for-math-notes/
 ├── figures/              # 图片统一放这里
 ├── preview/              # 示例页预览图 + 配色效果图（含英文版）
 ├── skills/               # 🤖 AI 技能包（手搓用户可忽略）
-│   └── personal-math-notes/
-│       ├── SKILL.md          # 技能入口
+│   ├── personal-math-notes/
+│   │   ├── SKILL.md          # 模板写作技能入口
+│   │   ├── manifest.yaml     # 技能元数据
+│   │   ├── references/       # 详细约定
+│   │   └── assets/template/  # 便携模板副本
+│   └── handwritten-notes-to-latex/
+│       ├── SKILL.md          # 长篇手写笔记 PDF 转 LaTeX 工作流
 │       ├── manifest.yaml     # 技能元数据
-│       ├── references/       # 详细约定
-│       └── assets/template/  # 便携模板副本
+│       └── references/       # 排版与工程避坑清单
 ├── scripts/              # 🤖 安装脚本（手搓用户可忽略）
 │   └── install.sh            # 把技能装到 AI 工具目录
 └── main.pdf              # 示例成品

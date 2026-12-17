@@ -16,7 +16,7 @@ This repo offers **two ways to use it** — pick whichever fits (or use both):
 | | 🖊️ Edit source by hand (no AI) | 🤖 AI assistant (one-line install) |
 | --- | --- | --- |
 | **For whom** | You want full control over every character and no AI dependency | You want an AI to write, edit, and compile following the template rules |
-| **What you get** | The repository root is a complete LaTeX project (`main.tex` + `config/` + `chapters/`) | A standard skill package at `skills/personal-math-notes/` in this repo |
+| **What you get** | The repository root is a complete LaTeX project (`main.tex` + `config/` + `chapters/`) | Standard skill packages at `skills/` (`personal-math-notes` + `handwritten-notes-to-latex`) |
 | **How** | clone → edit `personal.tex` → `xelatex main.tex` | Tell your AI "install this skill + repo link"; it runs the install script, then you invoke the skill by name |
 | **Requires** | TeX Live only | TeX Live + an AI assistant with tool use |
 | **Details** | See [Quick Start](#quickstart) and [Writing by Hand](#human) below | See [Using with AI](#ai) below |
@@ -184,6 +184,22 @@ First read its README and chapters/01-demo/chap.tex, then follow these rules:
 
 > **AI boundary**: the language toggle only switches structural text, **it does not translate the body**. When asking AI for English notes, explicitly request that the body text also be written in English.
 
+### Companion Skill: `handwritten-notes-to-latex` (Handwritten Note PDFs → LaTeX Project)
+
+Alongside `personal-math-notes`, `skills/handwritten-notes-to-latex/` provides an end-to-end 7-step pipeline for converting **20–60+ page handwritten math note PDFs and homework PDFs** into a modular LaTeX project and publication-grade PDF:
+
+- **When to use**: Turning tablet/handwritten lecture notes (sectioned by class dates or `Recall` markers), homework problem sets, and official solution PDFs into a clean LaTeX book.
+- **Key features**:
+  1. **Zero-omission parallel transcription**: Batched page-by-page transcription with silent typo fixes, original ink color preservation (`\cred`, `\cblue`, etc.), and faithful lecture derivation flow (without rewriting into textbook style);
+  2. **High-resolution TikZ redrawing**: Python-generated 150–250-step Brownian/SDE paths and dense Gaussian scatter plots with tight `\clip` margins;
+  3. **Clean project & homework layout**: Aligned `Q:`/`A:` blocks, symmetric method boxes, midterm placeholder chapters, compact `Homework` lists, `Appendix A` solution compilation (`pdfpages`), and a clutter-free top-level folder;
+  4. **Page-by-page audit & visual QA**: Double-pass `xelatex` compilation plus rendered-page inspection for overflows, header collisions, and page breaks.
+- **One-line prompt** (after installing the skills):
+  ```text
+  Use handwritten-notes-to-latex to convert <notes.pdf> into a modular LaTeX project and compiled PDF using personal-math-notes.
+  ```
+- See [skills/handwritten-notes-to-latex/SKILL.md](skills/handwritten-notes-to-latex/SKILL.md) and [pitfalls-and-fixes.md](skills/handwritten-notes-to-latex/references/pitfalls-and-fixes.md).
+
 ### Optional: for WorkBuddy users
 
 If you happen to use WorkBuddy, the author provides a companion Skill (`personal-math-notes`). Place it at `~/.workbuddy/skills/personal-math-notes/` and you can simply say "use my math notes template to write a note on XX" — the Skill follows all the conventions above automatically. This is **not** a prerequisite: any AI tool works with the method above.
@@ -296,11 +312,15 @@ latex-template-for-math-notes/
 ├── figures/              # Images go here
 ├── preview/              # Preview pages + color charts (incl. English)
 ├── skills/               # 🤖 AI skill package (hand-editing users can ignore)
-│   └── personal-math-notes/
-│       ├── SKILL.md          # skill entry point
+│   ├── personal-math-notes/
+│   │   ├── SKILL.md          # template authoring skill entry point
+│   │   ├── manifest.yaml     # skill metadata
+│   │   ├── references/       # detailed conventions
+│   │   └── assets/template/  # portable template copy
+│   └── handwritten-notes-to-latex/
+│       ├── SKILL.md          # handwritten note PDF -> LaTeX workflow
 │       ├── manifest.yaml     # skill metadata
-│       ├── references/       # detailed conventions
-│       └── assets/template/  # portable template copy
+│       └── references/       # typesetting & engineering pitfalls
 ├── scripts/              # 🤖 installer (hand-editing users can ignore)
 │   └── install.sh            # copies the skill into AI tool directories
 └── main.pdf              # Sample output
